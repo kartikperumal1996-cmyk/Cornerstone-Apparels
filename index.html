@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornerstone Apparels — Faith Inspired Luxury Apparel</title>
+<meta name="description" content="Cornerstone Apparels — premium Christian lifestyle clothing, designed in Dubai. Faith inspired luxury apparel across the UAE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff' stroke='%23000000'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' font-family='serif'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --black:#000000;
+    --gray:#444444;
+    --border:#EAEAEA;
+    --serif:'Antic Didone', 'Times New Roman', serif;
+    --sans:'Manrope', -apple-system, sans-serif;
+    --maxw:1280px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans); background:var(--white); color:var(--black); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 6vw;}
+  h1,h2,h3{font-family:var(--serif); font-weight:400; line-height:1.15; letter-spacing:0;}
+  .eyebrow{font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gray); font-weight:500;}
+
+  /* ---------- Brandmark — exact, unstyled, no decoration ---------- */
+  .brandmark{display:inline-flex; flex-direction:column; align-items:center; line-height:1; gap:.55em;}
+  .brandmark-main{font-family:var(--serif); font-weight:400; letter-spacing:.16em; white-space:nowrap; color:inherit;}
+  .brandmark-sub{font-family:var(--sans); font-weight:500; letter-spacing:.5em; text-transform:uppercase; color:inherit; opacity:.7;}
+  .brandmark.nav .brandmark-main{font-size:1.3rem;}
+  .brandmark.nav .brandmark-sub{font-size:.42rem;}
+  .brandmark.hero-mark .brandmark-main{font-size:clamp(2.4rem, 7vw, 4.6rem);}
+  .brandmark.hero-mark .brandmark-sub{font-size:.8rem;}
+  .brandmark.foot .brandmark-main{font-size:1.6rem;}
+  .brandmark.foot .brandmark-sub{font-size:.5rem;}
+
+  /* ---------- Buttons ---------- */
+  .btn-mono{display:inline-flex; align-items:center; gap:.6em; padding:1em 2.1em; font-family:var(--sans); font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--black); transition:opacity .3s ease; cursor:pointer; white-space:nowrap;}
+  .btn-mono.solid{background:var(--black); color:var(--white);}
+  .btn-mono.outline{background:transparent; color:var(--black);}
+  .btn-mono:hover{opacity:.62;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+
+  /* ---------- ICONS ---------- */
+  .icon{width:19px; height:19px; stroke:var(--black); stroke-width:1.3; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .icon-btn{display:inline-flex; align-items:center; justify-content:center; background:none; border:none; padding:4px; cursor:pointer; opacity:.85; transition:opacity .25s;}
+  .icon-btn:hover{opacity:1;}
+
+  /* ---------- HEADER ---------- */
+  header{position:sticky; top:0; left:0; right:0; z-index:50; background:var(--white); border-bottom:1px solid var(--border);}
+  .nav-row{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:96px; max-width:var(--maxw); margin:0 auto; padding:0 6vw;}
+  .nav-left, .nav-right{display:flex; align-items:center; gap:2.1em;}
+  .nav-right{justify-content:flex-end;}
+  .navlink{font-size:.8rem; letter-spacing:.04em; color:var(--black); opacity:.72; position:relative; transition:opacity .25s;}
+  .navlink:hover{opacity:1;}
+  .icon-group{display:flex; align-items:center; gap:1.1em; padding-left:1.5em; border-left:1px solid var(--border); margin-left:.4em;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px;}
+  .burger span{width:21px; height:1.4px; background:var(--black);}
+  .mobile-menu{display:none; position:fixed; inset:96px 0 0 0; background:var(--white); z-index:49; padding:2.6em 6vw; flex-direction:column; gap:1.7em; overflow-y:auto;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:var(--serif); font-size:1.5rem; color:var(--black);}
+  .mobile-icons{display:flex; gap:1.6em; padding-top:1.6em; border-top:1px solid var(--border); margin-top:.6em;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:7.5em 0 6em; text-align:center; background:var(--white);}
+  .hero .eyebrow{margin-bottom:2.2em;}
+  .hero .brandmark{margin:0 auto 2em;}
+  .hero .tagline{font-size:.86rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gray); margin-bottom:2.6em;}
+  .hero-actions{display:flex; gap:1em; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:6.5em 0;}
+  .section-head{text-align:center; max-width:60ch; margin:0 auto 3.6em;}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.4rem); margin-top:.6em; line-height:1.2;}
+  .section-head p{font-size:.92rem; color:var(--gray); line-height:1.7; margin-top:1.2em;}
+  .divider{border:none; border-top:1px solid var(--border);}
+  
+  .eyebrow-line {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow-line::before {
+    content:"";
+    display:inline-block;
+    width:24px;
+    height:1px;
+    background:var(--black);
+  }
+
+  /* ---------- PRODUCT GRID ---------- */
+  .product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2.4em;}
+  .product-card{border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column;}
+  .product-media{aspect-ratio:1/1; background:var(--border); display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .product-media span{font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); opacity:.6; transition:transform .5s ease;}
+  .product-card:hover .product-media span{transform:scale(1.05);}
+  .product-info{padding:1.5em 1.6em 1.8em;}
+  .product-name{font-family:var(--serif); font-size:1.08rem; margin-bottom:.35em;}
+  .product-tag{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin-bottom:.9em; display:block;}
+  .product-price{font-size:.88rem; color:var(--black); margin-bottom:1.3em; font-weight:600;}
+  .size-row{display:flex; gap:.5em; margin-bottom:1.4em;}
+  .size-pill{width:32px; height:32px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.68rem; cursor:pointer; transition:border-color .25s;}
+  .size-pill:hover{border-color:var(--black);}
+  .btn-add{width:100%;}
+
+  /* ---------- COLLECTION BANNERS ---------- */
+  .collection-banner{display:grid; grid-template-columns:1fr 1fr; min-height:480px; border-top:1px solid var(--border);}
+  .collection-banner:nth-child(even){direction:rtl;}
+  .collection-banner:nth-child(even) .coll-text{direction:ltr;}
+  .coll-media{background:var(--border); display:flex; align-items:center; justify-content:center;}
+  .coll-media span{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); opacity:.6;}
+  .coll-text{direction:ltr; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:4em 6vw;}
+  .coll-text .eyebrow{margin-bottom:1em;}
+  .coll-text h3{font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:.7em;}
+  .coll-text p{font-size:.9rem; color:var(--gray); line-height:1.7; max-width:42ch; margin-bottom:1.8em;}
+  .coll-link{font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; border-bottom:1px solid var(--black); padding-bottom:.3em; transition:opacity .25s;}
+  .coll-link:hover{opacity:.6;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:6vw; align-items:center;}
+  .about-grid .eyebrow{margin-bottom:1em;}
+  .about-grid h2{font-size:clamp(2rem,4vw,2.8rem); margin-bottom:1em;}
+  .about-grid p{font-size:.95rem; line-height:1.8; color:var(--gray); margin-bottom:1.2em;}
+  .about-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1.6em; padding-top:1.6em;}
+  .about-stats div{border-top:1px solid var(--border); padding-top:1.2em;}
+  .about-stats b{display:block; font-family:var(--serif); font-size:1.8rem;}
+  .about-stats span{font-size:.74rem; color:var(--gray); letter-spacing:.03em;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quote-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8em;}
+  .quote-card{border:1px solid var(--border); padding:2.4em 2em; display:flex; flex-direction:column; gap:1.6em;}
+  .quote-card p.q{font-family:var(--serif); font-size:1.15rem; line-height:1.55;}
+  .quote-card .who{font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--gray);}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{text-align:center; border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .newsletter h2{font-size:clamp(1.8rem,3.4vw,2.4rem); margin-bottom:.7em;}
+  .newsletter p{color:var(--gray); font-size:.9rem; margin-bottom:2.2em;}
+  .newsletter-form{display:flex; justify-content:center; gap:0; max-width:480px; margin:0 auto;}
+  .newsletter-form input{flex:1; padding:1em 1.3em; border:1px solid var(--black); border-right:none; font-family:var(--sans); font-size:.85rem; background:var(--white); color:var(--black);}
+  .newsletter-form input::placeholder{color:var(--gray);}
+  .newsletter-form button{padding:1em 1.8em; background:var(--black); color:var(--white); border:1px solid var(--black); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:opacity .3s;}
+  .newsletter-form button:hover{opacity:.65;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--white); color:var(--black); padding:5em 0 2.2em; border-top:1px solid var(--border);}
+  .foot-top{display:flex; justify-content:center; margin-bottom:3.6em;}
+  .foot-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2.4em; padding-bottom:3em; border-bottom:1px solid var(--border);}
+  .foot-col h5{font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gray); margin-bottom:1.3em;}
+  .foot-col li{font-size:.86rem; margin-bottom:.85em; opacity:.85;}
+  .foot-col a:hover{opacity:.55;}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:2.2em; flex-wrap:wrap; gap:2.5em;}
+  .foot-bottom-left{display:flex; align-items:center; gap:1.8em;}
+  .social-row{display:flex; align-items:center; gap:1.3em;}
+  .copyright{font-size:.74rem; color:var(--gray);}
+  
+  /* Instagram Scanner Component alignment */
+  .ig-qr{display:flex; align-items:center; gap:1.2em;}
+  .ig-qr img{width:64px; height:64px; border:1px solid var(--border); padding:3px; background:var(--white);}
+  .ig-qr-text{display:flex; flex-direction:column; gap:2px;}
+  .ig-qr-text span{font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); max-width:25ch; line-height:1.4; font-weight:500;}
+  .ig-qr-text span.handle{color:var(--black); font-weight:700;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .nav-left, .nav-right .navlink{display:none;}
+    .icon-group{border-left:none; padding-left:0; margin-left:0; gap:.9em;}
+    .burger{display:flex;}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .collection-banner{grid-template-columns:1fr; min-height:auto;}
+    .collection-banner:nth-child(even){direction:ltr;}
+    .coll-media{min-height:280px;}
+    .about-grid{grid-template-columns:1fr; gap:2.6em;}
+    .quote-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr; gap:2.2em;}
+    .foot-bottom{flex-direction:column; align-items:center; gap:2em;}
+    .foot-bottom-left{flex-direction:column; gap:1.2em;}
+  }
+  @media (max-width: 600px){
+    section{padding:4.5em 0;}
+    .product-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr; gap:2em;}
+    .newsletter-form{flex-direction:column;}
+    .newsletter-form input{border-right:1px solid var(--black); margin-bottom:.7em;}
+    .foot-bottom{flex-direction:column; align-items:center; gap:2em;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav-row">
+    <div class="nav-left">
+      <a class="navlink" href="#top">Home</a>
+      <a class="navlink" href="#shop">Shop</a>
+      <a class="navlink" href="#collections">Collections</a>
+    </div>
+    <a href="#top" class="brandmark nav">
+      <span class="brandmark-main">CORNERSTONE</span>
+      <span class="brandmark-sub">Apparels</span>
+    </a>
+    <div class="nav-right">
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#">Journal</a>
+      <a class="navlink" href="#contact">Contact</a>
+      <div class="icon-group">
+        <button class="icon-btn" aria-label="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button>
+        <button class="icon-btn" aria-label="Account"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.8 4-5.6 7-5.6S17.8 16.2 19 20"/></svg></button>
+        <button class="icon-btn" aria-label="Wishlist"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19s-7.4-4.5-7.4-10A4.3 4.3 0 0 1 12 6.7 4.3 4.3 0 0 1 19.4 9c0 5.5-7.4 10-7.4 10z"/></svg></button>
+        <button class="icon-btn" aria-label="Shopping Bag"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button>
+      </div>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#top">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#collections">Collections</a>
+  <a href="#about">About</a>
+  <a href="#">Journal</a>
+  <a href="#contact">Contact</a>
+  <div class="mobile-icons">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.8 4-5.6 7-5.6S17.8 16.2 19 20"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 19s-7.4-4.5-7.4-10A4.3 4.3 0 0 1 12 6.7 4.3 4.3 0 0 1 19.4 9c0 5.5-7.4 10-7.4 10z"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow reveal is-visible">Dubai, UAE</div>
+    <div class="brandmark hero-mark reveal is-visible">
+      <span class="brandmark-main">CORNERSTONE</span>
+      <span class="brandmark-sub">Apparels</span>
+    </div>
+    <div class="tagline reveal is-visible">Faith Inspired Luxury Apparel</div>
+    <div class="hero-actions reveal is-visible">
+      <a href="#shop" class="btn-mono solid">Shop Collection</a>
+      <a href="#about" class="btn-mono outline">Discover Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Wardrobe Essentials</h2>
+      <p>Heavyweight cotton, considered design, and scripture worn the way premium streetwear is worn.</p>
+    </div>
+    <div class="product-grid reveal">
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Faith Collection</span>
+          <div class="product-name">Heavyweight Tee</div>
+          <div class="product-price">AED 99</div>
+          <div class="size-row">
+            <span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Kingdom Collection</span>
+          <div class="product-name">Oversized Hoodie</div>
+          <div class="product-price">AED 169</div>
+          <div class="size-row">
+            <span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Premium Essentials</span>
+          <div class="product-name">Classic Polo</div>
+          <div class="product-price">AED 139</div>
+          <div class="size-row">
+            <span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Limited Edition</span>
+          <div class="product-name">Cornerstone Jacket</div>
+          <div class="product-price">AED 249</div>
+          <div class="size-row">
+            <span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Everyday Faith</span>
+          <div class="product-name">Scripture Cap</div>
+          <div class="product-price">AED 79</div>
+          <div class="size-row">
+            <span class="size-pill">One Size</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <span>Product Preview</span>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Church Collection</span>
+          <div class="product-name">Canvas Tote</div>
+          <div class="product-price">AED 89</div>
+          <div class="size-row">
+            <span class="size-pill">One Size</span>
+          </div>
+          <button class="btn-mono outline btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections" style="padding:0;">
+  <div class="section-head reveal" style="padding-top:6.5em; max-width: 80ch;">
+    <div class="eyebrow eyebrow-line">Collections</div>
+    <h2>Five collections.<br>One conviction.</h2>
+    <p>Editorial drops built around how our community actually lives — at church, at work, and everywhere in between.</p>
+  </div>
+
+  <div class="collection-banner reveal">
+    <div class="coll-text">
+      <div class="eyebrow">01</div>
+      <h3>Kingdom Collection</h3>
+      <p>Our luxury streetwear line — oversized fits, premium cotton, and considered detail built for the everyday believer.</p>
+      <a href="#shop" class="coll-link">Explore the Collection</a>
+    </div>
+    <div class="coll-media"><span>Lifestyle Photography</span></div>
+  </div>
+
+  <div class="collection-banner reveal">
+    <div class="coll-text">
+      <div class="eyebrow">02</div>
+      <h3>Worship Collection</h3>
+      <p>Designed for the team behind the mic, the keys and the sound desk — praise, rendered in modern typography.</p>
+      <a href="#shop" class="coll-link">Explore the Collection</a>
+    </div>
+    <div class="coll-media"><span>Lifestyle Photography</span></div>
+  </div>
+
+  <div class="collection-banner reveal">
+    <div class="coll-text">
+      <div class="eyebrow">03</div>
+      <h3>Everyday Faith</h3>
+      <p>Quiet, minimal pieces for people who lead with their life, not their logo — built for daily wear.</p>
+      <a href="#shop" class="coll-link">Explore the Collection</a>
+    </div>
+    <div class="coll-media"><span>Lifestyle Photography</span></div>
+  </div>
+
+  <div class="collection-banner reveal">
+    <div class="coll-text">
+      <div class="eyebrow">04</div>
+      <h3>Premium Essentials</h3>
+      <p>The core wardrobe — heavyweight tees, polos and basics finished to a standard worth repeating.</p>
+      <a href="#shop" class="coll-link">Explore the Collection</a>
+    </div>
+    <div class="coll-media"><span>Lifestyle Photography</span></div>
+  </div>
+
+  <div class="collection-banner reveal">
+    <div class="coll-text">
+      <div class="eyebrow">05</div>
+      <h3>Limited Edition</h3>
+      <p>Numbered drops and collaborations with churches and artists — made once, worn for years.</p>
+      <a href="#shop" class="coll-link">Explore the Collection</a>
+    </div>
+    <div class="coll-media"><span>Lifestyle Photography</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2>Built on the<br>Cornerstone.</h2>
+    </div>
+    <div class="reveal">
+      <p>Cornerstone Apparels began in Dubai with a simple observation: most Christian clothing in the UAE looked dated, fit poorly, or arrived as an overpriced import. We set out to build something different — a premium lifestyle label that holds faith and craftsmanship to the same standard.</p>
+      <p>Every piece is designed the way a premium streetwear label would, then finished with scripture and conviction. Heavyweight cotton, considered construction, and packaging that feels like a gift — for believers across Dubai, Abu Dhabi, Sharjah, Ajman and Ras Al Khaimah who want their faith seen, not just spoken.</p>
+      <div class="about-stats">
+        <div><b>5</b><span>Emirates served</span></div>
+        <div><b>220–240</b><span>GSM premium cotton</span></div>
+        <div><b>5</b><span>Editorial collections</span></div>
+        <div><b>2026</b><span>Founded in Dubai</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Community</div>
+      <h2>Worn by the Community We Serve</h2>
+    </div>
+    <div class="quote-grid reveal">
+      <div class="quote-card">
+        <p class="q">"Our youth camp shirts finally looked like something the kids wanted to keep wearing after the weekend ended."</p>
+        <div class="who">Youth Pastor, Sharjah</div>
+      </div>
+      <div class="quote-card">
+        <p class="q">"The fabric and the print quality are the first Christian merch I've worn that feels like real streetwear."</p>
+        <div class="who">Worship Leader, Dubai</div>
+      </div>
+      <div class="quote-card">
+        <p class="q">"We ordered conference merchandise for 300 people and it arrived on time, every size accounted for."</p>
+        <div class="who">Church Events Coordinator, Abu Dhabi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="wrap reveal">
+    <h2>Join the Community</h2>
+    <p>New drops, church order updates, and early access — straight to your inbox.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brandmark foot">
+        <span class="brandmark-main">CORNERSTONE</span>
+        <span class="brandmark-sub">Apparels</span>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#shop">Wardrobe Essentials</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-bottom-left">
+        <div class="social-row">
+          <a href="https://www.instagram.com/cornerstone_apparelclothing?igsh=MXc0eTY5YTU1aHpyMQ==" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://wa.me/971502268952" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+        <p class="copyright">&copy; 2026 Cornerstone Apparels. All rights reserved.</p>
+      </div>
+      <div class="ig-qr">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAKLAaQDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAEFBgcIAgMECf/EAFgQAAEDBAAEAgMMCAIGBwUHBQEAAgMEBQYRBxIhMRNBIlFhCBQVFjI0VnFylLHSGDNCUnOBkcMjoRc2dbPB0SRidIKTssI1N0NUVSUnY3aFkqKVo+Hi8P/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPQXwdoiaQECaToEE6RRtEDaJpSAggBSiICKNogbRSEQNIiICJtEBERAREQEREBEU6QQpCfWm0DSEqEQERTpBCnSlRtBKglQiCdqFOlKCNKUUbQSoJTqmkBNKUQEREBERAREQEREBERBxRRtEDaJpSgjSlE2gIo2mkDaaU6RAAREQEREBERAREQEREBEU6QQp0ibQNJtQiAinSaQQp0pUbQSo2oU6QQinSlBGlKKNoJUbTqU0geaBSiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIg4aU6REBNqNoEBFKICIiAiIgIiICIiAiIgIinSCFOk6JtATahEBFITSCFOlKjaCVG1CkIHVNKUQRpSihBKjafWiAmlKICIiAiIgIiICIiAiIgIiICIiAiIgIiIOHVNKUQEREBERAREQEREBERAREQf///Z" alt="Instagram Scanner">
+        <div class="ig-qr-text">
+          <span>Scan to follow</span>
+          <span class="handle">@CORNERSTONE_APPARELCLOTHING</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple reveal on scroll mechanism
+  const reveals = document.querySelectorAll('.reveal');
+  const checkReveal = () => {
+    reveals.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if(top < window.innerHeight * 0.88) el.classList.add('is-visible');
+    });
+  };
+  window.addEventListener('scroll', checkReveal);
+  window.addEventListener('load', checkReveal);
+
+  // Mobile menu toggle
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+</script>
+</body>
+</html>
